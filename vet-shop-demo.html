@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GreenFarm Veterinary & Feed — Demo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* -----------------------------
+       Basic reset & variables
+       -----------------------------*/
+    :root{
+      --green:#2f8f4e;
+      --green-2:#66b072;
+      --muted:#6b7280;
+      --bg:#f7faf6;
+      --card:#ffffff;
+      --radius:12px;
+      --max-width:1100px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#0f172a;line-height:1.45}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* -----------------------------
+       Header / Nav
+       -----------------------------*/
+    .site{max-width:var(--max-width);margin:18px auto;padding:0 16px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--green),var(--green-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{padding:8px 10px;border-radius:8px;color:var(--muted);font-weight:600}
+    nav a.cta{background:var(--green);color:white}
+
+    /* responsive menu */
+    .menu-toggle{display:none}
+
+    /* -----------------------------
+       Hero
+       -----------------------------*/
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:18px;margin:18px 0;align-items:center}
+    .hero-card{background:var(--card);padding:22px;border-radius:var(--radius);box-shadow:0 6px 18px rgba(12,18,20,0.06)}
+    .hero h1{margin:0 0 8px;font-size:28px}
+    .hero p{margin:0 0 14px;color:var(--muted)}
+    .hero .actions{display:flex;gap:8px}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;font-weight:700}
+    .btn.green{background:var(--green);color:white}
+    .btn.outline{border:1px solid #e6f0e9;color:var(--green)}
+
+    .hero-image{border-radius:var(--radius);overflow:hidden}
+    .hero-image img{height:320px;object-fit:cover;width:100%}
+
+    /* -----------------------------
+       Filters & search
+       -----------------------------*/
+    .toolbar{display:flex;gap:12px;align-items:center;margin:14px 0}
+    .search{flex:1;display:flex;gap:8px}
+    .search input{flex:1;padding:10px 12px;border-radius:10px;border:1px solid #e6ece1}
+    select, button{padding:10px 12px;border-radius:10px;border:1px solid #e6ece1;background:white}
+
+    /* -----------------------------
+       Product grid
+       -----------------------------*/
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .card{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 6px 12px rgba(8,12,14,0.04)}
+    .product-media{height:160px;border-radius:10px;overflow:hidden;margin-bottom:8px}
+    .meta{display:flex;justify-content:space-between;align-items:center}
+    .price{font-weight:800;color:var(--green)}
+    .reviews{color:var(--muted);font-size:13px;margin-top:8px}
+    .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+    .tag{background:#f1fbef;color:var(--green);padding:6px 8px;border-radius:999px;font-weight:600;font-size:12px}
+
+    /* -----------------------------
+       Cart (side panel)
+       -----------------------------*/
+    .cart-panel{position:fixed;right:18px;bottom:18px;width:360px;background:var(--card);border-radius:16px;padding:12px;box-shadow:0 18px 40px rgba(15,20,30,0.12)}
+    .cart-title{display:flex;justify-content:space-between;align-items:center}
+    .cart-items{max-height:260px;overflow:auto;margin-top:12px}
+    .cart-item{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed #eef6ef}
+    .qty{display:flex;gap:6px;align-items:center}
+    .checkout{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+
+    /* -----------------------------
+       Footer / Contact / Newsletter
+       -----------------------------*/
+    footer{margin-top:28px;padding:18px 12px;border-radius:12px}
+    .contact{display:flex;gap:12px;align-items:flex-start}
+    .newsletter{background:linear-gradient(180deg,#f6fff5,white);padding:12px;border-radius:12px}
+
+    /* -----------------------------
+       Responsive
+       -----------------------------*/
+    @media(max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .cart-panel{width:320px}
+    }
+    @media(max-width:640px){
+      nav{display:none}
+      .menu-toggle{display:block}
+      .grid{grid-template-columns:1fr}
+      .cart-panel{right:12px;left:12px;width:auto}
+    }
+
+    /* small helper */
+    .muted{color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="site">
+    <header>
+      <div class="brand">
+        <div class="logo">GF</div>
+        <div>
+          <div style="font-weight:800;">GreenFarm</div>
+          <div style="font-size:12px;color:var(--muted)">Veterinary & Feed Supplies</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#news">News</a>
+        <a href="#contact" class="cta">Contact</a>
+      </nav>
+
+      <button class="menu-toggle" aria-label="Open menu">☰</button>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-card">
+        <h1>Healthy animals, thriving farms</h1>
+        <p>We provide trusted veterinary medicines and high-quality livestock & poultry feed — fast delivery, expert advice, and safety-tested products.</p>
+        <div class="actions">
+          <a class="btn green" href="#products">Shop Products</a>
+          <a class="btn outline" href="#contact">Get Advice</a>
+        </div>
+
+        <div style="margin-top:16px;display:flex;gap:10px;align-items:center">
+          <div style="display:flex;align-items:center;gap:8px">
+            <!-- small icons -->
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 12a9 9 0 1 1 18 0v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6z" stroke="var(--green)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div>
+              <div style="font-weight:700">Quality Guaranteed</div>
+              <div class="muted" style="font-size:13px">Certified & tested products</div>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:8px;margin-left:8px">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2v6" stroke="#f59e0b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 22H4" stroke="#f59e0b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div>
+              <div style="font-weight:700">Fast Delivery</div>
+              <div class="muted" style="font-size:13px">Nationwide shipping</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1518733057094-95b5310a9a5b?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Farm animals"/>
+      </div>
+    </section>
+
+    <!-- toolbar -->
+    <div class="toolbar">
+      <div class="search">
+        <input type="search" id="search" placeholder="Search products, e.g. vaccine, pig feed...">
+        <select id="category">
+          <option value="all">All categories</option>
+          <option value="medicine">Veterinary Medicine</option>
+          <option value="feed">Livestock & Poultry Feed</option>
+        </select>
+        <select id="brand">
+          <option value="all">All brands</option>
+          <option value="farmcare">FarmCare</option>
+          <option value="agriwell">AgriWell</option>
+          <option value="vetplus">VetPlus</option>
+        </select>
+        <button id="clear">Clear</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <div class="muted">Showing: <span id="count">0</span> products</div>
+      </div>
+    </div>
+
+    <!-- products -->
+    <section id="products">
+      <div class="grid" id="grid">
+        <!-- product cards injected by JS -->
+      </div>
+    </section>
+
+    <!-- Footer area with newsletter & contact -->
+    <footer>
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start">
+        <div>
+          <h3 id="about">About GreenFarm</h3>
+          <p class="muted">GreenFarm supports farmers with safe, effective veterinary medicines and nutritious feeds. Our team includes vets and agronomists ready to advise you.</p>
+
+          <h4 style="margin-top:12px">Customer reviews</h4>
+          <div class="card" style="margin-top:8px;padding:10px">
+            <div style="font-weight:700">"Fast delivery — piglets are healthier now"</div>
+            <div class="muted">— Nguyen H., Bac Ninh (farmer)</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="newsletter">
+            <strong>Subscribe to offers</strong>
+            <p class="muted" style="margin:6px 0 10px">Get updates on promotions and new products.</p>
+            <div style="display:flex;gap:8px">
+              <input id="email" placeholder="Your email" style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6ece1">
+              <button id="subscribe" style="border-radius:8px;padding:10px 12px;background:var(--green);color:white;border:none">Subscribe</button>
+            </div>
+          </div>
+
+          <div style="margin-top:12px" id="contact">
+            <strong>Contact us</strong>
+            <p class="muted" style="margin:6px 0">Phone: 0123-456-789<br>Email: support@greenfarm.example</p>
+            <!-- Google Maps placeholder: replace src with your embed link -->
+            <div style="border-radius:10px;overflow:hidden;margin-top:8px">
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.123456!2d106.700!3d10.777!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3175250000000000%3A0x0000000000000000!2sHo%20Chi%20Minh%20City!5e0!3m2!1sen!2s!4v0000000000000" width="100%" height="150" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Floating cart panel (demo) -->
+  <aside class="cart-panel" aria-label="Shopping cart" id="cartPanel">
+    <div class="cart-title">
+      <div style="font-weight:800">Cart</div>
+      <div class="muted" id="cartCount">0 items</div>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="checkout">
+      <div>
+        <div class="muted">Total</div>
+        <div style="font-weight:800" id="cartTotal">$0.00</div>
+      </div>
+      <button id="checkoutBtn" class="btn green">Checkout</button>
+    </div>
+  </aside>
+
+  <script>
+    /* -----------------------------
+       Sample product data
+       Each product: id, title, category (medicine|feed), brand, price, image, desc, reviews
+       -----------------------------*/
+    const PRODUCTS = [
+      {id:1,title:'Pig Vaccine - 10ml',category:'medicine',brand:'FarmCare',price:12.5,image:'https://images.unsplash.com/photo-1546182990-dffeafbe841d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder',desc:'Vaccine for common swine diseases. Dosage: follow label.',reviews:4.5},
+      {id:2,title:'Cattle Mineral Mix 20kg',category:'feed',brand:'AgriWell',price:45.0,image:'https://images.unsplash.com/photo-1502945015378-5a8b9d3b2e52?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder',desc:'Balanced minerals & vitamins to support growth.',reviews:4.7},
+      {id:3,title:'Poultry Starter Feed 25kg',category:'feed',brand:'VetPlus',price:22.0,image:'https://images.unsplash.com/photo-1509021436665-8f07dbf5bf1d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder',desc:'High-protein starter feed for chicks.',reviews:4.6},
+      {id:4,title:'Livestock Antibiotic (oral)',category:'medicine',brand:'VetPlus',price:18.0,image:'https://images.unsplash.com/photo-1518197914971-2f51c6b6a9d5?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder',desc:'Broad-spectrum antibiotic for livestock use.',reviews:4.2},
+      {id:5,title:'Sheep Mineral Lick',category:'feed',brand:'FarmCare',price:9.5,image:'https://images.unsplash.com/photo-1560807707-8cc77767d783?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder',desc:'Convenient mineral lick blocks.',reviews:4.4},
+      {id:6,title:'Poultry Wormer',category:'medicine',brand:'AgriWell',price:7.8,image:'https://images.unsplash.com/photo-1606756791186-9f8a2a4d1f2e?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder',desc:'Prevents common poultry parasites.',reviews:4.1}
+    ];
+
+    // --- simple state ---
+    let state = {products:PRODUCTS.slice(),cart:{}};
+
+    // --- helpers ---
+    const $ = id => document.getElementById(id);
+
+    function formatPrice(v){return '$'+v.toFixed(2)}
+
+    // --- render products ---
+    function renderProducts(list){
+      const grid = $('grid'); grid.innerHTML='';
+      list.forEach(p=>{
+        const card = document.createElement('div'); card.className='card';
+        card.innerHTML = `
+          <div class="product-media"><img src="${p.image}" alt="${p.title}"></div>
+          <div style="display:flex;justify-content:space-between;align-items:start">
+            <div>
+              <div style="font-weight:800">${p.title}</div>
+              <div class="muted" style="font-size:13px;margin-top:6px">${p.desc}</div>
+            </div>
+            <div style="text-align:right">
+              <div class="price">${formatPrice(p.price)}</div>
+              <div style="font-size:12px;color:var(--muted)">${p.brand}</div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+            <div class="tags"><div class="tag">${p.category==='medicine'?'Medicine':'Feed'}</div></div>
+            <div>
+              <button class="btn" onclick="addToCart(${p.id})">Add to Cart</button>
+            </div>
+          </div>
+          <div class="reviews">⭐ ${p.reviews} — ${Math.round(p.reviews*20)} reviews</div>
+        `;
+        grid.appendChild(card);
+      });
+      $('count').textContent = list.length;
+    }
+
+    // --- filtering/search ---
+    function applyFilters(){
+      const q = $('search').value.trim().toLowerCase();
+      const cat = $('category').value;
+      const brand = $('brand').value;
+      let res = PRODUCTS.filter(p=>{
+        if(cat!=='all' && p.category!==cat) return false;
+        if(brand!=='all' && p.brand!==brand) return false;
+        if(q && !(p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q))) return false;
+        return true;
+      });
+      renderProducts(res);
+    }
+
+    // --- cart ---
+    function addToCart(id){
+      const p = PRODUCTS.find(x=>x.id===id);
+      if(!p) return;
+      const c = state.cart;
+      c[id] = c[id] || {product:p,qty:0};
+      c[id].qty++;
+      renderCart();
+    }
+    function changeQty(id,delta){
+      const c = state.cart; if(!c[id]) return;
+      c[id].qty += delta; if(c[id].qty<=0) delete c[id];
+      renderCart();
+    }
+    function renderCart(){
+      const container = $('cartItems'); container.innerHTML='';
+      const items = Object.values(state.cart);
+      let total = 0, count=0;
+      items.forEach(it=>{
+        count += it.qty; total += it.qty*it.product.price;
+        const row = document.createElement('div'); row.className='cart-item';
+        row.innerHTML = `
+          <img src="${it.product.image}" alt="${it.product.title}" style="width:56px;height:44px;object-fit:cover;border-radius:8px">
+          <div style="flex:1">
+            <div style="font-weight:700">${it.product.title}</div>
+            <div class="muted" style="font-size:13px">${formatPrice(it.product.price)} x ${it.qty}</div>
+          </div>
+          <div class="qty">
+            <button onclick="changeQty(${it.product.id},-1)">-</button>
+            <div style="min-width:22px;text-align:center">${it.qty}</div>
+            <button onclick="changeQty(${it.product.id},1)">+</button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+      $('cartTotal').textContent = formatPrice(total);
+      $('cartCount').textContent = count + (count===1?' item':' items');
+      $('cartCount').textContent = count + (count===1?' item':' items');
+      $('cartCount').previousElementSibling // noop to avoid linter
+      $('cartCount').textContent = count + (count===1?' item':' items');
+    }
+
+    // --- init listeners ---
+    document.addEventListener('DOMContentLoaded',()=>{
+      renderProducts(PRODUCTS);
+      document.querySelectorAll('#search, #category, #brand').forEach(el=>el.addEventListener('input',applyFilters));
+      $('clear').addEventListener('click',()=>{ $('search').value='';$('category').value='all';$('brand').value='all'; applyFilters(); });
+
+      // subscribe demo
+      $('subscribe').addEventListener('click',()=>{
+        const email = $('email').value.trim();
+        if(!email) return alert('Please enter your email');
+        alert('Thanks! Subscribed: '+email);
+        $('email').value='';
+      });
+
+      // checkout demo
+      $('checkoutBtn').addEventListener('click',()=>{
+        const items = Object.values(state.cart);
+        if(items.length===0) return alert('Cart is empty');
+        alert('Demo checkout — this is a mock. Order placed for '+items.length+' types of items.');
+        // clear cart
+        state.cart = {}; renderCart();
+      });
+
+      // simple search enter key
+      $('search').addEventListener('keydown',e=>{ if(e.key==='Enter') applyFilters(); });
+    });
+
+    // small accessibility: allow addToCart from global scope
+    window.addToCart = addToCart; window.changeQty = changeQty; window.applyFilters = applyFilters;
+  </script>
+
+  <!--
+    NOTES / next steps:
+    - Replace sample images with your product photos.
+    - Replace Google Maps iframe src with your store location embed.
+    - To add server-side cart & payments, connect this front-end to an API (e.g., Node/Express, Firebase, or Shopify headless).
+    - Consider adding product detail modal, user accounts, and admin product management.
+  -->
+</body>
+</html>
